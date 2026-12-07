@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basant Ashraf — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, focused, a young developer at the start of the road
+   IDEA: a code editor window that introduces her, line by line
+   PICTURE: an editor card with a small C++ program printing her goal
+   COLOUR and TYPE: blush #fff7f9, rose #e0527f, soft gold #c9a227; Outfit + Inter
+   LAYOUT: full-width bands: hero, about, project, certificate, contact */
+:root{color-scheme:light;--bg:#fff7f9;--bg2:#ffeef3;--card:#ffffff;--line:#f5d3de;--ink:#3b1f2b;--soft:#7d5a68;--rose:#e0527f;--mint:#c9a227}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.lead{color:var(--soft);max-width:64ch;margin:0 0 8px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(255,247,249,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 20px Outfit,sans-serif;text-decoration:none}
+.logo span{color:var(--rose)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--soft);padding:10px 12px;border-radius:10px;font-size:15px}
+.links a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:600px){.links a{padding:8px 9px;font-size:14px}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Basant<span>.</span></a>
+  <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#certificate">Certificate</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<style>
+.hero{background:radial-gradient(800px 460px at 85% 10%,rgba(255,182,203,.45),transparent 60%),radial-gradient(700px 420px at 5% 100%,rgba(255,214,226,.6),transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hi{color:var(--rose);font-weight:600;margin:0 0 10px}
+.hero h1{font-size:clamp(48px,7.5vw,88px);letter-spacing:-.02em}
+.role{display:inline-block;margin:18px 0 20px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:15px}
+.hero p.lead{font-size:17px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.main{background:var(--rose);color:#fff}
+.btn.ghost{border:1px solid var(--line);background:var(--card)}
+.btn:hover{transform:translateY(-2px)}
+.ed{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(224,82,127,.35),0 0 0 8px #ffe3ec}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#fff0f4;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;display:block}
+.bar span{margin-left:10px;font-size:13px;color:var(--soft)}
+.code{margin:0;padding:20px 18px 22px;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#3b1f2b;overflow-x:auto;counter-reset:l}
+.code b{font-weight:400;color:var(--rose)}.code em{font-style:normal;color:#8a4fc4}.code u{text-decoration:none;color:#a0661a}.code s{text-decoration:none;color:#b597a3}
+.cur{display:inline-block;width:8px;height:16px;background:var(--rose);vertical-align:-3px;animation:bl 1.1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.out{border-top:1px solid var(--line);padding:12px 18px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--rose);background:#fff5f8}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.code{font-size:13px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <p class="hi">Hello, I'm</p>
+    <h1>Basant Ashraf</h1>
+    <span class="role">Computer Science Student</span>
+    <p class="lead">I am a Computer Science student passionate about programming and learning new technologies. I aim to improve my skills and become a professional software developer.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">View my work</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/basant-ashraf-223474438"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg>LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/bsntalghrbawy00-tech"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+    </div>
+  </div>
+  <div class="ed" aria-hidden="true">
+    <div class="bar"><i style="background:#ff6b6b"></i><i style="background:#ffd166"></i><i style="background:#06d6a0"></i><span>basant.cpp</span></div>
+<pre class="code"><b>#include</b> <u>&lt;iostream&gt;</u>
+<b>using namespace</b> std;
+
+<s>// Always learning, always building</s>
+<b>int</b> <em>main</em>() {
+    string name = <u>"Basant Ashraf"</u>;
+    string goal = <u>"Software Developer"</u>;
+
+    cout &lt;&lt; name &lt;&lt; <u>" -&gt; "</u> &lt;&lt; goal;
+    <b>return</b> 0;
+}<span class="cur"></span></pre>
+    <div class="out">&gt; Basant Ashraf -&gt; Software Developer</div>
+  </div>
+</div></header>
+
+<style>
+#about{background:var(--bg2);border-block:1px solid var(--line)}
+.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.ab p{margin:0 0 16px;max-width:62ch}
+.facts{display:grid;gap:12px;align-content:start}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.fact small{display:block;color:var(--soft);font-size:13px;margin-bottom:4px}
+.fact b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{padding:6px 12px;border-radius:999px;background:#ffeef3;border:1px solid var(--line);font-size:14px}
+@media(max-width:760px){.ab{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="wrap ab">
+  <div>
+    <h2>About me</h2>
+    <p>I'm a 19-year-old student at the Faculty of Computers and Information Technology, Innovation University. I'm passionate about programming and I love discovering new technologies and how they work.</p>
+    <p>Every project I take part in is a chance to learn something new, whether that's writing cleaner C++ code, working with a team, or understanding how a computer works from the inside. My goal is to keep improving my skills and become a professional software developer.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><small>Education</small><b>Faculty of Computers and Information Technology</b><br>Innovation University</div>
+    <div class="fact"><small>Skills</small><div class="chips"><span class="chip">C++</span><span class="chip">Problem solving</span><span class="chip">Teamwork</span><span class="chip">Computer hardware basics</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);margin-top:28px}
+.tag{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+.proj h3{font-size:clamp(26px,3vw,32px);margin-bottom:10px}
+.proj p{color:var(--soft);margin:0 0 20px}
+.feat{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.feat li{display:flex;gap:14px;align-items:flex-start;background:#fff7f9;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.feat .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.feat .ic svg{width:21px;height:21px}
+.feat b{display:block;font-weight:600}
+.feat span{color:var(--soft);font-size:14px}
+@media(max-width:760px){.proj{grid-template-columns:1fr}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lead">A team project built with the Tech Squad team for the Introduction to Computers course.</p>
+  <div class="proj">
+    <div>
+      <span class="tag">C++ · Team project</span>
+      <h3>Smart Student System</h3>
+      <p>A console program that brings three study tools together in one place, to help students estimate their results and organise their study time.</p>
+    </div>
+    <ul class="feat">
+      <li><div class="ic" style="background:rgba(224,82,127,.12);color:var(--rose)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/></svg></div><div><b>GPA calculator</b><span>Turns scores and credit hours into grades and a semester GPA.</span></div></li>
+      <li><div class="ic" style="background:rgba(138,79,196,.12);color:#8a4fc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg></div><div><b>Study task manager</b><span>Add, view and delete study tasks with a priority.</span></div></li>
+      <li><div class="ic" style="background:rgba(201,162,39,.15);color:#a0661a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div><div><b>Focus timer</b><span>A live countdown in seconds or minutes for study sessions.</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+#certificate{background:var(--bg2);border-block:1px solid var(--line)}
+.cert{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);margin-top:26px}
+.qr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;width:190px}
+.qr img{display:block;width:100%;image-rendering:pixelated}
+.issuer{color:#8a4fc4;font-weight:600;margin:0 0 6px;font-size:15px}
+.cert h3{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0 0 22px}
+.meta small{display:block;color:var(--soft);font-size:13px}
+.meta code{font-size:13px;color:var(--ink)}
+@media(max-width:640px){.cert{grid-template-columns:1fr;justify-items:start}.meta{grid-template-columns:1fr}}
+</style>
+<section class="band" id="certificate"><div class="wrap">
+  <h2>Certificate</h2>
+  <p class="lead">Scan the code with your phone to verify the certificate on Cisco's site.</p>
+  <div class="cert">
+    <div class="qr"><img src="data:image/png;base64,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" alt="QR code to verify the certificate"></div>
+    <div>
+      <p class="issuer">Cisco Networking Academy</p>
+      <h3>Computer Hardware Basics</h3>
+      <div class="meta">
+        <div><small>Offered by</small>Innovation University</div>
+        <div><small>Completed</small>5 Dec 2026</div>
+        <div><small>Instructor</small>Ahmed Salama</div>
+        <div><small>Certificate ID</small><code>10b54ea4-4670-4a69-b425-c8f74e8c6366</code></div>
+      </div>
+      <a class="btn main" href="https://www.netacad.com/recognitions/verify/10b54ea4-4670-4a69-b425-c8f74e8c6366">Verify certificate</a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:26px}
+.cbox{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;text-decoration:none;transition:border-color .25s}
+.cbox:hover{border-color:var(--rose)}
+.cbox .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none}
+.cbox .ic svg{width:24px;height:24px}
+.cbox small{display:block;color:var(--soft);font-size:13px}
+.cbox b{font-weight:600;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,16px);text-align:center;color:var(--soft);font-size:14px}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <h2>Let's connect</h2>
+  <p class="lead">Open to learning opportunities, team projects and new ideas.</p>
+  <div class="ct">
+    <a class="cbox" href="https://www.linkedin.com/in/basant-ashraf-223474438"><div class="ic" style="background:rgba(10,102,194,.1);color:#0a66c2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></div><div><small>LinkedIn</small><b>Basant Ashraf</b></div></a>
+    <a class="cbox" href="https://github.com/bsntalghrbawy00-tech"><div class="ic" style="background:rgba(224,82,127,.12);color:var(--rose)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></div><div><small>GitHub</small><b>bsntalghrbawy00-tech</b></div></a>
+  </div>
+</div></section>
+
+<footer>© 2026 Basant Ashraf · Computer Science Student</footer>
+</body>
+</html>
